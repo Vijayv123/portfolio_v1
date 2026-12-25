@@ -1,0 +1,19 @@
+/* Shared keyframes and the word-by-word heading rise. */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.w i { display: inline-block; font-style: normal; transform: translateY(110%); transition: transform calc(.7s / var(--speed)) cubic-bezier(.2,.8,.1,1) var(--delay, 0s); }
+.go .w i { transform: none; }
+/* the hero is there from the first paint, so its words rise without waiting for a script */
+#home .w i { transform: none; transition: none; animation: lift calc(.7s / var(--speed)) cubic-bezier(.2,.8,.1,1) var(--delay, 0s) backwards; }
+@keyframes lift { from { transform: translateY(110%); } }
+@keyframes nudge { 50% { transform: translateY(5px); } }
+@keyframes drift { to { transform: translateX(-50%); } }
+@keyframes spin { to { rotate: 1turn; } }
+@keyframes sketch { from { stroke-dasharray: 100; stroke-dashoffset: 100; } to { stroke-dasharray: 100; stroke-dashoffset: 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 26px; } }
+@keyframes float { 50% { transform: translateY(calc(-14px * var(--intensity))) rotateX(calc(3deg * var(--intensity))); } }
+@keyframes turn { from { transform: rotateX(18deg) rotate(0); } to { transform: rotateX(18deg) rotate(360deg); } }
+.no-waves .wave { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .w i { transform: none !important; }
+}

@@ -1,0 +1,13 @@
+/* Loaded straight from index.html so the page is styled before JavaScript runs. */
+@import './theme.css';
+@import './globalStyles.css';
+@import './typography.css';
+@import './animations.css';
+@import './components.css';
+@import './sections/hero.css';
+@import './sections/works.css';
+@import './sections/project.css';
+@import './sections/about.css';
+@import './sections/reviews.css';
+@import './sections/contact.css';
+@import './sections/footer.css';

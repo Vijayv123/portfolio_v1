@@ -1,0 +1,7 @@
+/* Values come from src/config/theme.js. These are derived from them. */
+:root {
+  color-scheme: light;
+  --primary-strong: color-mix(in srgb, var(--primary) 82%, #000);
+  --tint: color-mix(in srgb, var(--primary) 11%, #fff);
+  --line: color-mix(in srgb, var(--ink) 13%, transparent);
+}

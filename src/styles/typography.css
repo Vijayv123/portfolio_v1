@@ -1,0 +1,6 @@
+body { font: 400 var(--size-body)/1.7 var(--font-body); }
+h1, h2, h3, .brand { font-family: var(--font-heading); line-height: .98; letter-spacing: -.025em; }
+h1 { font-size: var(--size-hero); font-weight: 800; line-height: 1.02; }
+h2 { font-size: var(--size-heading); font-weight: 800; margin-bottom: 1.2rem; }
+h3 { font-size: 1.8rem; margin-bottom: .5rem; }
+p, li { color: var(--mute); max-width: 54ch; }

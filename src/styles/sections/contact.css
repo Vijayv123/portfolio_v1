@@ -1,0 +1,21 @@
+#contact { align-items: center; text-align: center; overflow: clip; padding-top: 130px; isolation: isolate; background: linear-gradient(transparent, color-mix(in srgb, var(--secondary) 12%, transparent)); }
+#contact h2 { max-width: 16ch; }
+#contact.go h2 .w i { color: var(--primary); }
+#contact h2 .w:nth-child(n+3) i { color: var(--secondary); }
+#portal { position: absolute; top: 30px; left: 50%; width: min(720px, 110vw); aspect-ratio: 1; translate: -50% 0; z-index: -1; pointer-events: none; perspective: 900px; scale: var(--open, 1); }
+#portal i { position: absolute; inset: var(--i); border-radius: 50%; opacity: .55; background: conic-gradient(var(--primary), var(--secondary), var(--glow), var(--accent), var(--primary)); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--t)), #000 0); mask: radial-gradient(closest-side, transparent calc(100% - var(--t)), #000 0); animation: turn calc(var(--d) / var(--portal-speed)) linear infinite; animation-direction: var(--dir, normal); }
+.no-portal #portal i { animation: none; }
+.email-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; font-weight: 600; overflow-wrap: anywhere; }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.2rem; }
+.social .btn { background: radial-gradient(90px at var(--x, -99px) var(--y, 0), color-mix(in srgb, var(--secondary) 33%, transparent), transparent), #fff; }
+.social .placeholder { opacity: .6; border-style: dashed; cursor: help; }
+#form { display: grid; gap: .4rem; width: min(520px, 100%); margin-top: 2rem; text-align: left; }
+#form label { font-weight: 600; font-size: .85rem; }
+#form input, #form textarea { width: 100%; padding: .9rem 1rem; border-radius: var(--radius-small); border: 1px solid var(--line); background: #ffffffe0; color: var(--ink); font: inherit; }
+#form [aria-invalid="true"] { border-color: var(--error); }
+#form .trap { position: absolute; left: -9999px; }
+.err { color: var(--error); font-size: .82rem; min-height: 1.1em; }
+#note { max-width: none; text-align: center; min-height: 1.7em; }
+#note[data-state="ok"] { color: #0b7a45; font-weight: 600; }
+#note[data-state="error"] { color: var(--error); }
+#note a { text-decoration: underline; }
