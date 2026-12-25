@@ -1,4 +1,4 @@
-/* About: a winding road that draws itself through each milestone. */
+/* Roadmap: a winding road that draws itself through each milestone. Also the flash after the projects. */
 import { animations } from '../config/animations.js';
 import { $, $$, clamp, onScroll, sectionTop } from '../lib/dom.js';
 import { motionOn } from '../lib/motion.js';
@@ -15,10 +15,10 @@ export function initTimelineRoad() {
     live.style.strokeDashoffset = length * (1 - k);
     steps.forEach((s, i) => s.classList.toggle('on', k >= (i + 0.45) / n));
 
-    const t = sectionTop('about') / innerHeight;
+    const t = sectionTop('skills') / innerHeight, here = sectionTop('roadmap') / innerHeight;
     const flash = $('#flash');
     if (flash) flash.style.opacity = motionOn(animations.timeline.flash) ? Math.max(0, 1 - Math.abs(t - 0.6) / 0.35) * 0.95 : 0;
-    if (motionOn(animations.timeline.ribbons)) $$('.tape').forEach((e, i) => { e.style.translate = `0 ${t * (i ? 90 : -120) * animations.intensity}px`; });
+    if (motionOn(animations.timeline.ribbons)) $$('.tape').forEach((e, i) => { e.style.translate = `0 ${here * (i ? 90 : -120) * animations.intensity}px`; });
   }
   function layout() {
     const w = road.clientWidth, s = road.offsetHeight / n, small = innerWidth < 760;

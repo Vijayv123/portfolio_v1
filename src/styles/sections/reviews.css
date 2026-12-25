@@ -1,18 +1,19 @@
 #reviews { perspective: 1200px; padding-top: 120px; overflow: clip; }
 .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
-blockquote { padding: 2rem; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--glass-bg), color-mix(in srgb, var(--secondary) 8%, #ffffff90)); backdrop-filter: blur(var(--glass-blur)); box-shadow: 0 30px 60px #0a165018; font: 400 1.45rem/1.4 var(--font-serif); opacity: 0; translate: var(--from) 60px; rotate: var(--tilt); transition: opacity .7s, translate calc(1s / var(--speed)) cubic-bezier(.2,.9,.2,1), rotate calc(1s / var(--speed)), box-shadow .3s; animation: float calc(7s / var(--speed)) ease-in-out infinite; }
-blockquote:nth-child(3n+2) { margin-top: 3rem; animation-delay: -2s; }
-blockquote:nth-child(3n) { animation-delay: -4s; }
+.quote { padding: 2rem; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--glass-bg), color-mix(in srgb, var(--secondary) 8%, #ffffff90)); backdrop-filter: blur(var(--glass-blur)); box-shadow: 0 30px 60px #0a165018; font: 400 1.45rem/1.4 var(--font-serif); opacity: 0; translate: var(--from) 60px; rotate: var(--tilt); transition: opacity .7s, translate calc(1s / var(--speed)) cubic-bezier(.2,.9,.2,1), rotate calc(1s / var(--speed)), box-shadow .3s; animation: float calc(7s / var(--speed)) ease-in-out infinite; }
+.quote:nth-child(3n+2) { margin-top: 3rem; animation-delay: -2s; }
+.quote:nth-child(3n) { animation-delay: -4s; }
 blockquote::before { content: '“'; display: block; font: 800 6rem/.8 var(--font-heading); color: var(--secondary); }
-blockquote:hover { box-shadow: var(--shadow-hover); }
-.quotes.in blockquote { opacity: 1; translate: 0; rotate: 0deg; }
+.quote:hover { box-shadow: var(--shadow-hover); }
+.quotes.in .quote { opacity: 1; translate: 0; rotate: 0deg; }
+.quote h3 { font-size: 1.7rem; }
+.quote p { font: 400 1.05rem/1.6 var(--font-body); }
 cite { display: block; margin-top: 1.2rem; font: 400 .85rem var(--font-body); }
-.sample { display: table; margin-top: 1.2rem; padding: 3px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); font: 600 .75rem var(--font-body); color: var(--mute); }
 cite img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-bottom: .5rem; display: block; }
-.no-reviews-motion blockquote { opacity: 1; translate: 0; rotate: 0deg; transition: none; animation: none; }
-.no-float blockquote { animation: none; }
+.no-reviews-motion .quote { opacity: 1; translate: 0; rotate: 0deg; transition: none; animation: none; }
+.no-float .quote { animation: none; }
 @media (max-width: 760px) {
   .quotes { grid-template-columns: 1fr; }
-  blockquote:nth-child(3n+2) { margin-top: 0; }
+  .quote:nth-child(3n+2) { margin-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .quotes blockquote { opacity: 1; translate: 0; rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { .quotes .quote { opacity: 1; translate: 0; rotate: 0deg; } }

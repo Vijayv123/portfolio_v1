@@ -7,7 +7,8 @@
 @import './sections/hero.css';
 @import './sections/works.css';
 @import './sections/project.css';
-@import './sections/about.css';
+@import './sections/skills.css';
+@import './sections/roadmap.css';
 @import './sections/reviews.css';
 @import './sections/contact.css';
 @import './sections/footer.css';

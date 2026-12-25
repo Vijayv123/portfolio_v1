@@ -1,6 +1,6 @@
 /*
   Animates the sculpture behind the sections after the hero. It appears behind the
-  projects, zooms into the About section, then fades behind later sections.
+  projects, zooms towards the Skills section, then fades behind later sections.
   The hero itself does not use it (see components/PortraitStage.js).
 */
 import * as THREE from 'three';
@@ -35,9 +35,10 @@ export async function initHeroScene(canvas) {
   let scrolled = 0, sx = 0, sy = 0;
 
   function draw(ms) {
-    // nothing to see behind the hero, the contact section or an open project, so do no work there
+    // nothing to see behind the hero, the Skills tree, the contact section or an open project, so do no work there
     const heroEnd = $('#home')?.getBoundingClientRect().bottom ?? 0;
-    const hidden = heroEnd > innerHeight * 0.5 || sectionTop('contact') < innerHeight * 0.7;
+    const hidden = heroEnd > innerHeight * 0.5 || sectionTop('contact') < innerHeight * 0.7
+      || (sectionTop('skills') < innerHeight * 0.35 && sectionTop('roadmap') > innerHeight * 0.6);
     if (hidden) canvas.style.opacity = 0;
     if (hidden || $('#project')?.open) return;
     const t = ms * animations.speed;
@@ -47,8 +48,8 @@ export async function initHeroScene(canvas) {
     const small = innerWidth < 760;
     const halfWidth = 4.37 * camera.aspect;
     const scale = small ? 0.4 : Math.min(0.95, camera.aspect / 1.8);
-    const about = sectionTop('about') / innerHeight;
-    const zoom = !motionOn(animations.timeline.flash) || about < 0.45 ? 0 : clamp((1.35 - about) / 0.7);
+    const skills = sectionTop('skills') / innerHeight;
+    const zoom = !motionOn(animations.timeline.flash) || skills < 0.45 ? 0 : clamp((1.35 - skills) / 0.7);
 
     s.art.position.set(small ? 0 : halfWidth * (0.43 + 0.07 * e), small ? -2.95 - e : 0.55 - 1.3 * e, 0);
     s.art.scale.setScalar(scale * (1 - 0.25 * e) * (1 + zoom * 3));
@@ -83,7 +84,7 @@ export async function initHeroScene(canvas) {
 
     // fade behind sections where text and cards need to be readable
     canvas.style.opacity = zoom ? 0.35 + 0.65 * zoom
-      : about < 0.45 ? 0.14
+      : skills < 0.45 ? 0.14
       : sectionTop('reviews') < innerHeight * 0.6 ? 0.18
       : sectionTop('works') < innerHeight * 0.5 ? 0.2 : 1;
     renderer.render(world, camera);

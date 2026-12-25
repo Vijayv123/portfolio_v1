@@ -20,9 +20,29 @@ import { faRocket } from '@fortawesome/free-solid-svg-icons/faRocket';
 import { faLaptop } from '@fortawesome/free-solid-svg-icons/faLaptop';
 import { faChartSimple } from '@fortawesome/free-solid-svg-icons/faChartSimple';
 import { faBars } from '@fortawesome/free-solid-svg-icons/faBars';
+import { faHtml5 } from '@fortawesome/free-brands-svg-icons/faHtml5';
+import { faCss3Alt } from '@fortawesome/free-brands-svg-icons/faCss3Alt';
+import { faSquareJs } from '@fortawesome/free-brands-svg-icons/faSquareJs';
+import { faReact } from '@fortawesome/free-brands-svg-icons/faReact';
+import { faNodeJs } from '@fortawesome/free-brands-svg-icons/faNodeJs';
+import { faWordpress } from '@fortawesome/free-brands-svg-icons/faWordpress';
+import { faDatabase } from '@fortawesome/free-solid-svg-icons/faDatabase';
+import { faWandMagicSparkles } from '@fortawesome/free-solid-svg-icons/faWandMagicSparkles';
+import { faBootstrap } from '@fortawesome/free-brands-svg-icons/faBootstrap';
+import { faGitAlt } from '@fortawesome/free-brands-svg-icons/faGitAlt';
+import { faLinux } from '@fortawesome/free-brands-svg-icons/faLinux';
+import { faWind } from '@fortawesome/free-solid-svg-icons/faWind';
+import { faPlug } from '@fortawesome/free-solid-svg-icons/faPlug';
+import { faTable } from '@fortawesome/free-solid-svg-icons/faTable';
+import { faMobileScreen } from '@fortawesome/free-solid-svg-icons/faMobileScreen';
+import { faBolt } from '@fortawesome/free-solid-svg-icons/faBolt';
+import { faServer } from '@fortawesome/free-solid-svg-icons/faServer';
+import { faGears } from '@fortawesome/free-solid-svg-icons/faGears';
 
 const set = { whatsapp: faWhatsapp, linkedin: faLinkedinIn, github: faGithub, email: faEnvelope, copy: faCopy, up: faArrowUp, close: faXmark,
   instagram: faInstagram, school: faGraduationCap, restaurant: faUtensils, microphone: faMicrophone, calendar: faCalendarCheck, coins: faCoins, send: faPaperPlane, arrow: faArrowRight, code: faCode, layers: faLayerGroup, rocket: faRocket, laptop: faLaptop, chart: faChartSimple, menu: faBars,
+  html: faHtml5, css: faCss3Alt, javascript: faSquareJs, react: faReact, node: faNodeJs, wordpress: faWordpress, database: faDatabase, ai: faWandMagicSparkles,
+  bootstrap: faBootstrap, git: faGitAlt, linux: faLinux, wind: faWind, plug: faPlug, table: faTable, mobile: faMobileScreen, bolt: faBolt, server: faServer, gears: faGears,
 };
 
 export function icon(name) {

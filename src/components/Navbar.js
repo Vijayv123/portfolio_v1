@@ -1,4 +1,4 @@
-import { menu, navButton } from '../config/navigation.js';
+import { navButton, navigation } from '../config/navigation.js';
 import { personalInfo } from '../config/personalInfo.js';
 import { $, $$, el, escapeHtml, onScroll } from '../lib/dom.js';
 import { icon } from './icons.js';
@@ -11,7 +11,7 @@ export function navbarHtml() {
   const connect = (attrs) => `<a class="btn main" ${attrs} href="#${navButton.target}">${icon('send')} ${navButton.label}</a>`;
   return `<nav>
     <a href="#home" class="brand">${logo}${escapeHtml(personalInfo.fullName)}</a>
-    <div id="links">${menu.map((n) => `<a href="#${n.id}"${n.id === 'home' ? ' class="on"' : ''}>${n.label}</a>`).join('')}${connect('id="talk-menu"')}</div>
+    <div id="links">${navigation.map((n) => `<a href="#${n.id}"${n.id === 'home' ? ' class="on"' : ''}>${n.label}</a>`).join('')}${connect('id="talk-menu"')}</div>
     <div class="nav-social">${menuChannels().map((c) => `<a class="${c.key}" ${linkAttrs(c)} aria-label="${c.label}">${icon(c.key)}</a>`).join('')}</div>
     ${connect('id="talk"')}
     <button class="btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">${icon('menu')}</button>
@@ -34,15 +34,14 @@ export function initNavbar() {
   }), { rootMargin: '-40% 0px -50%' });
   $$('main > section').forEach((s) => spy.observe(s));
 
-  // highlight the section in the middle of the screen, or the part of it (such as Skills) that is just below the menu
-  const targets = [...new Set([...$$('main > section'), ...items.map((a) => $(a.hash)).filter(Boolean)])];
+  // highlight the section in the middle of the screen
+  const targets = $$('main > section');
   onScroll(() => {
     $('nav').classList.toggle('solid', scrollY > 30);
     let current = null, best = -Infinity;
     targets.forEach((t) => {
       const { top } = t.getBoundingClientRect();
-      const line = t.matches('main > section') ? innerHeight * 0.45 : 150;
-      if (top <= line && top > best) { best = top; current = t.id; }
+      if (top <= innerHeight * 0.45 && top > best) { best = top; current = t.id; }
     });
     items.forEach((a) => a.classList.toggle('on', a.hash === '#' + current));
   });

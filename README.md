@@ -16,7 +16,8 @@ Opening dist/index.html by double-click will not work; use `npm run preview`.
 | Email, WhatsApp, LinkedIn, GitHub, Instagram | config/socialLinks.js |
 | Projects, and their entry in the hero ribbon (`ribbon`) | config/projects.js |
 | Hero portrait, circles, orbit, floating icons | config/heroDesign.js |
-| Hero badge, buttons and stats, milestones, skills, reviews, headings | config/content.js |
+| Hero badge, buttons and stats, roadmap milestones, reviews, headings | config/content.js |
+| Skills tree: skills, frameworks, AI, what I build | config/skills.js |
 | Menu, its icons, Let’s Connect button | config/navigation.js |
 | Colours, fonts, spacing, radius, shadows, glass | config/theme.js |
 | Turn animations on or off, speed, intensity | config/animations.js |
@@ -52,5 +53,5 @@ Publish the contents of `dist/`, not the source folder.
 - The Softmentum code link is hidden because the repository is private. Once it is public, remove `githubPrivate: true` in config/projects.js.
 - Add your Instagram link in config/socialLinks.js to show its icon.
 - A phone number on a public site is visible to everyone.
-- Replace sample reviews, or remove ReviewsSection from main.js and navigation.js.
+- Add real reviews to `testimonials` in config/content.js. Until then the section shows your own "How I work" statements.
 - Check the hero stats and the spelling of project names.

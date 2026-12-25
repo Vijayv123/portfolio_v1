@@ -1,5 +1,5 @@
 /* Shared keyframes and the word-by-word heading rise. */
-.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .24em; margin-bottom: -.16em; }
 .w i { display: inline-block; font-style: normal; transform: translateY(110%); transition: transform calc(.7s / var(--speed)) cubic-bezier(.2,.8,.1,1) var(--delay, 0s); }
 .go .w i { transform: none; }
 /* the hero is there from the first paint, so its words rise without waiting for a script */

@@ -17,6 +17,7 @@ export const animations = {
   parallax: { enabled: true, strength: 1 },
   particles: { enabled: true, count: 140, speed: 1 },
   works: { sticky: true, transitions: true, scrollPerProject: 55 }, // vh of scroll per card on laptops; phones and tablets swipe
+  skills: { enabled: true }, // the Skills tree growing and moving
   timeline: { reveal: true, flash: true, ribbons: true },
   reviews: { enabled: true, float: true },
   portal: { enabled: true, speed: 1 },

@@ -9,12 +9,14 @@ import { WhatsAppButton } from './components/WhatsAppButton.js';
 
 import { HeroSection } from './sections/HeroSection.js';
 import { WorksSection } from './sections/WorksSection.js';
-import { AboutSection } from './sections/AboutSection.js';
+import { SkillsSection } from './sections/SkillsSection.js';
+import { RoadmapSection } from './sections/RoadmapSection.js';
 import { ReviewsSection } from './sections/ReviewsSection.js';
 import { ContactSection } from './sections/ContactSection.js';
 
 import { initHeadings, initReveals } from './animations/reveal.js';
 import { initWorksCarousel } from './animations/worksCarousel.js';
+import { initSkillTree } from './animations/skillTree.js';
 import { initTimelineRoad } from './animations/timelineRoad.js';
 import { initPortal } from './animations/portal.js';
 import { initFooterCircuit } from './animations/footerCircuit.js';
@@ -22,7 +24,7 @@ import { initPageChrome } from './animations/pageChrome.js';
 import { initHeroMotion } from './animations/heroMotion.js';
 
 // Reorder or remove sections here.
-const sections = [HeroSection, WorksSection, AboutSection, ReviewsSection, ContactSection];
+const sections = [HeroSection, WorksSection, SkillsSection, RoadmapSection, ReviewsSection, ContactSection];
 
 applyTheme();
 document.title = `${personalInfo.name}, developer and entrepreneur`;
@@ -43,6 +45,7 @@ initHeadings();
 initNavbar();
 initHeroMotion();
 initWorksCarousel();
+initSkillTree();
 initTimelineRoad();
 initReveals();
 initPortal();
