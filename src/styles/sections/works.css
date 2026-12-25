@@ -17,6 +17,11 @@
 #dots button { font: 600 .8rem var(--font-body); border: 1px solid var(--line); background: #ffffffd0; color: var(--ink); border-radius: var(--radius-pill); padding: 6px 14px; cursor: pointer; transition: .3s; }
 #dots button.on { background: var(--ink); color: #fff; }
 
+/* phones and tablets: one screen tall, turned by a sideways swipe */
+#works.swipe { height: 100vh; height: 100svh; }
+.swipe #pin { position: relative; height: 100%; }
+.swipe #stage, .swipe #stage * { touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+
 /* used when sticky scrolling is off or reduced motion is requested */
 #works.flat { height: auto; }
 .flat #pin { position: static; height: auto; padding: 100px var(--space-side) 40px; }

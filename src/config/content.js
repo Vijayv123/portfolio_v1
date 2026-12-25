@@ -21,13 +21,14 @@ export const timeline = [
 ];
 export const reviews = {
   heading: 'Words that matter',
-  sampleNote: 'Sample layout. Real client reviews will replace these.',
+  sampleLabel: 'Sample',
 };
-// Replace with real reviews and set placeholder: false. image is optional.
+// These are sample comments, not real reviews, so each shows a small "Sample" label.
+// For a real one: change the quote, fill in name and role, and set placeholder: false. image is optional.
 export const testimonials = [
-  { quote: 'Sample review: what the client needed and how the project helped.', name: 'Reviewer name', role: 'Designation', image: '', placeholder: true },
-  { quote: 'Sample review: what it was like to work together.', name: 'Reviewer name', role: 'Designation', image: '', placeholder: true },
-  { quote: 'Sample review: the part of the product they use most.', name: 'Reviewer name', role: 'Designation', image: '', placeholder: true },
+  { quote: 'The new site is quick, clear and easy to use. It feels like us.', name: '', role: '', image: '', placeholder: true },
+  { quote: 'Good updates all the way through, and every question got a simple answer.', name: '', role: '', image: '', placeholder: true },
+  { quote: 'What used to take us a whole evening now takes a few minutes.', name: '', role: '', image: '', placeholder: true },
 ];
 export const contact = {
   heading: 'LET’S CREATE SOMETHING EXTRAORDINARY.',

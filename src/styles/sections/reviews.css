@@ -7,6 +7,7 @@ blockquote::before { content: '“'; display: block; font: 800 6rem/.8 var(--fon
 blockquote:hover { box-shadow: var(--shadow-hover); }
 .quotes.in blockquote { opacity: 1; translate: 0; rotate: 0deg; }
 cite { display: block; margin-top: 1.2rem; font: 400 .85rem var(--font-body); }
+.sample { display: table; margin-top: 1.2rem; padding: 3px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); font: 600 .75rem var(--font-body); color: var(--mute); }
 cite img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-bottom: .5rem; display: block; }
 .no-reviews-motion blockquote { opacity: 1; translate: 0; rotate: 0deg; transition: none; animation: none; }
 .no-float blockquote { animation: none; }
