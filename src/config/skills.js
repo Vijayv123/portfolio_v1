@@ -4,6 +4,7 @@
               icon names are in components/icons.js. For anything without a logo, use mark: 'Ab' instead.
               color: any name from theme.js colours, or a hex colour.
   - canBuild: the labels hanging under the tree.
+  Laptops show every skill on one wide tree. Phones and tablets show a smaller tree, one group at a time.
 */
 export const skills = {
   heading: 'My skills',
@@ -48,6 +49,13 @@ export const skills = {
   // Taken from the projects on this site.
   canBuild: {
     title: 'What I build',
-    items: ['School management software', 'Restaurant billing', 'Voice notes apps', 'Money tracking apps', 'Website design', 'Dashboard interfaces'],
+    items: [
+      { name: 'School management software', icon: 'school' },
+      { name: 'Restaurant billing', icon: 'restaurant' },
+      { name: 'Voice notes apps', icon: 'microphone' },
+      { name: 'Money tracking apps', icon: 'coins' },
+      { name: 'Website design', icon: 'laptop' },
+      { name: 'Dashboard interfaces', icon: 'chart' },
+    ],
   },
 };

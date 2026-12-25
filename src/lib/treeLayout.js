@@ -1,13 +1,10 @@
 /* Works out where everything on the Skills tree goes, for any number of skills. No browser needed. */
 
-export const treeShapes = {
-  // units are those of the drawing, which scales to fit the page. perRow: most blocks side by side.
-  wide: { W: 1200, perRow: 6, gap: 172, rowH: 148, R: 116, jitter: 14, hang: [0.045, 0.085, 0.31, 0.345, 0.385, 0.42], trunk: 46, flare: 190, roots: 400, zone: 270, perLabel: 72 },
-  tall: { W: 390, perRow: 3, gap: 122, rowH: 114, R: 74, jitter: 8, hang: [0.39, 0.425], trunk: 19, flare: 74, roots: 165, zone: 270, perLabel: 76 },
-};
+// Units are those of the drawing, which scales to fit the page. perRow: most blocks side by side.
+export const treeShape = { W: 1200, perRow: 6, gap: 172, rowH: 148, R: 116, jitter: 14, hang: [0.045, 0.085, 0.31, 0.345, 0.385, 0.42], trunk: 46, flare: 190, roots: 400, zone: 270, perLabel: 72 };
 
 /** Spread n blocks over rows, the fuller rows lower down, so the top stays round. */
-function rowSizes(n, perRow) {
+export function rowSizes(n, perRow) {
   const count = Math.max(1, Math.ceil(n / perRow));
   const rows = Array(count).fill(Math.floor(n / count));
   const fullest = rows.map((_, i) => i).sort((a, b) => Math.abs(a - count / 2) - Math.abs(b - count / 2));
@@ -18,7 +15,7 @@ function rowSizes(n, perRow) {
   return rows;
 }
 
-export function treeLayout(n, labelsPerString, s) {
+export function treeLayout(n, labelsPerString, s = treeShape) {
   const { W, R, gap, rowH } = s, cx = W / 2, top = R * 1.25;
   const rows = rowSizes(n, s.perRow).map((k, r) => Array.from({ length: k }, (_, j) => {
     const column = j - (k - 1) / 2; // columns step up and down together, so a label never meets the block below
